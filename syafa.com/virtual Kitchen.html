@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Kitchen - Pesan Makanan Online</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+      }
+
+      .smooth-transition {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(255, 140, 0, 0.3);
+      }
+
+      .section-content {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .section-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        min-width: 24px;
+        height: 24px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body>
+    <div
+      id="app"
+      class="w-full min-h-full flex flex-col"
+      style="background: linear-gradient(135deg, #ff8c00 0%, #ff6347 100%)"
+    >
+      <!-- Navigation -->
+      <nav class="w-full" style="background-color: #2c1810">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <svg
+                class="w-12 h-12"
+                viewbox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#ff8c00" />
+                <path d="M12 12V22" stroke="#ff6347" stroke-width="2" />
+                <circle cx="12" cy="17" r="3" fill="#ff6347" />
+              </svg>
+              <h1
+                id="brand-name"
+                class="text-3xl font-bold"
+                style="color: #ffffff"
+              >
+                Virtual Kitchen
+              </h1>
+            </div>
+            <div class="flex items-center space-x-8">
+              <a
+                href="#home"
+                class="nav-link text-xl font-medium smooth-transition active"
+                style="color: #ffffff"
+                data-section="home"
+                >Beranda</a
+              >
+              <button
+                id="cart-button"
+                class="relative p-3 rounded-full smooth-transition"
+                style="background-color: #ff8c00"
+              >
+                <svg
+                  class="w-6 h-6"
+                  viewbox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9 2L7 6H3L6 9L5 13H19L18 9L21 6H17L15 2H9Z"
+                    stroke="#ffffff"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M5 13V21H19V13"
+                    stroke="#ffffff"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  /></svg
+                ><span
+                  id="cart-badge"
+                  class="badge hidden"
+                  style="background-color: #ff6347; color: #ffffff"
+                  >0</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!-- Main Content -->
+      <main class="flex-1 w-full">
+        <!-- Home Section -->
+        <section id="home-section" class="section-content active w-full">
+          <div class="max-w-7xl mx-auto px-6 py-16">
+            <!-- Hero -->
+            <div class="text-center mb-16">
+              <h2
+                id="hero-title"
+                class="text-6xl font-bold mb-6"
+                style="color: #ffffff"
+              >
+                Nikmati Hidangan Lezat Dari Dapur Virtual Kami
+              </h2>
+              <p
+                id="hero-subtitle"
+                class="text-2xl mb-8"
+                style="color: #ffffff"
+              >
+                Pesan makanan favorit Anda dengan mudah dan cepat
+              </p>
+            </div>
+            <!-- Menu Categories -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <!-- Paket Makanan -->
+              <div
+                class="card-hover smooth-transition p-8 rounded-2xl text-center cursor-pointer"
+                style="background-color: #ffffff"
+                data-menu="makanan"
+              >
+                <div
+                  class="w-24 h-24 mx-auto mb-6 rounded-full flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ff8c00 0%,
+                      #ff6347 100%
+                    );
+                  "
+                >
+                  <svg
+                    class="w-12 h-12"
+                    viewbox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9C5 11.38 6.19 13.47 8 14.74V17C8 17.55 8.45 18 9 18H15C15.55 18 16 17.55 16 17V14.74C17.81 13.47 19 11.38 19 9C19 5.13 15.87 2 12 2Z"
+                      fill="#ffffff"
+                    />
+                    <rect
+                      x="8"
+                      y="18"
+                      width="8"
+                      height="2"
+                      rx="1"
+                      fill="#ffffff"
+                    />
+                    <rect
+                      x="9"
+                      y="20"
+                      width="6"
+                      height="2"
+                      rx="1"
+                      fill="#ffffff"
+                    />
+                  </svg>
+                </div>
+                <h3 class="text-3xl font-bold mb-4" style="color: #2c1810">
+                  Paket Makanan
+                </h3>
+                <p class="text-xl" style="color: #666">
+                  Nasi, Mie, Soto, dan menu utama lainnya
+                </p>
+              </div>
+              <!-- Paket Minuman -->
+              <div
+                class="card-hover smooth-transition p-8 rounded-2xl text-center cursor-pointer"
+                style="background-color: #ffffff"
+                data-menu="minuman"
+              >
+                <div
+                  class="w-24 h-24 mx-auto mb-6 rounded-full flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #4169e1 0%,
+                      #1e90ff 100%
+                    );
+                  "
+                >
+                  <svg
+                    class="w-12 h-12"
+                    viewbox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M7 2L9 9H15L17 2"
+                      stroke="#ffffff"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path d="M6 9H18L16 22H8L6 9Z" fill="#ffffff" />
+                    <line
+                      x1="9"
+                      y1="13"
+                      x2="9"
+                      y2="18"
+                      stroke="#4169e1"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                    <line
+                      x1="12"
+                      y1="13"
+                      x2="12"
+                      y2="18"
+                      stroke="#4169e1"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                    <line
+                      x1="15"
+                      y1="13"
+                      x2="15"
+                      y2="18"
+                      stroke="#4169e1"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <h3 class="text-3xl font-bold mb-4" style="color: #2c1810">
+                  Paket Minuman
+                </h3>
+                <p class="text-xl" style="color: #666">
+                  Jus, Kopi, Teh, dan minuman segar
+                </p>
+              </div>
+              <!-- Paket Snack -->
+              <div
+                class="card-hover smooth-transition p-8 rounded-2xl text-center cursor-pointer"
+                style="background-color: #ffffff"
+                data-menu="snack"
+              >
+                <div
+                  class="w-24 h-24 mx-auto mb-6 rounded-full flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ffd700 0%,
+                      #ffb347 100%
+                    );
+                  "
+                >
+                  <svg
+                    class="w-12 h-12"
+                    viewbox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle cx="12" cy="12" r="8" fill="#ffffff" />
+                    <circle cx="9" cy="10" r="1.5" fill="#ffd700" />
+                    <circle cx="15" cy="10" r="1.5" fill="#ffd700" />
+                    <circle cx="12" cy="14" r="1.5" fill="#ffd700" />
+                    <circle cx="8" cy="14" r="1" fill="#ffd700" />
+                    <circle cx="16" cy="14" r="1" fill="#ffd700" />
+                    <circle cx="10" cy="16" r="1" fill="#ffd700" />
+                    <circle cx="14" cy="16" r="1" fill="#ffd700" />
+                  </svg>
+                </div>
+                <h3 class="text-3xl font-bold mb-4" style="color: #2c1810">
+                  Makanan Ringan
+                </h3>
+                <p class="text-xl" style="color: #666">
+                  Gorengan, Kue, Keripik, dan camilan
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Makanan Menu Section -->
+        <section id="makanan-section" class="section-content w-full">
+          <div class="max-w-7xl mx-auto px-6 py-16">
+            <button
+              class="back-button mb-8 px-6 py-3 rounded-lg text-lg font-semibold smooth-transition"
+              style="background-color: rgba(255, 255, 255, 0.2); color: #ffffff"
+              data-back="home"
+            >
+              ← Kembali
+            </button>
+            <h2
+              id="menu-makanan-title"
+              class="text-5xl font-bold mb-12 text-center"
+              style="color: #ffffff"
+            >
+              Menu Paket Makanan
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <!-- Nasi Goreng -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ff8c00 0%,
+                      #ff6347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🍳</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Nasi Goreng Spesial
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Nasi goreng dengan telur, ayam, dan sayuran
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ff8c00"
+                      >Rp 25.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="nasi-goreng"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ff8c00"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="nasi-goreng"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ff8c00; color: #ffffff"
+                      data-item="nasi-goreng"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Mie Ayam -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ff8c00 0%,
+                      #ff6347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🍜</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Mie Ayam Bakso
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Mie dengan ayam, bakso, dan pangsit
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ff8c00"
+                      >Rp 20.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="mie-ayam"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ff8c00"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="mie-ayam"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ff8c00; color: #ffffff"
+                      data-item="mie-ayam"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Soto Ayam -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ff8c00 0%,
+                      #ff6347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🍲</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Soto Ayam Kuning
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Soto ayam dengan bumbu kuning khas
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ff8c00"
+                      >Rp 22.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="soto-ayam"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ff8c00"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="soto-ayam"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ff8c00; color: #ffffff"
+                      data-item="soto-ayam"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Ayam Geprek -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ff8c00 0%,
+                      #ff6347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🍗</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Ayam Geprek Pedas
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Ayam crispy dengan sambal geprek
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ff8c00"
+                      >Rp 23.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="ayam-geprek"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ff8c00"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="ayam-geprek"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ff8c00; color: #ffffff"
+                      data-item="ayam-geprek"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Nasi Uduk -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ff8c00 0%,
+                      #ff6347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🍚</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Nasi Uduk Komplit
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Nasi uduk dengan lauk lengkap
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ff8c00"
+                      >Rp 18.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="nasi-uduk"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ff8c00"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="nasi-uduk"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ff8c00; color: #ffffff"
+                      data-item="nasi-uduk"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Gado-gado -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ff8c00 0%,
+                      #ff6347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🥗</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Gado-gado Jakarta
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Sayuran dengan bumbu kacang khas
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ff8c00"
+                      >Rp 15.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="gado-gado"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ff8c00"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="gado-gado"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ff8c00; color: #ffffff"
+                      data-item="gado-gado"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Minuman Menu Section -->
+        <section id="minuman-section" class="section-content w-full">
+          <div class="max-w-7xl mx-auto px-6 py-16">
+            <button
+              class="back-button mb-8 px-6 py-3 rounded-lg text-lg font-semibold smooth-transition"
+              style="background-color: rgba(255, 255, 255, 0.2); color: #ffffff"
+              data-back="home"
+            >
+              ← Kembali
+            </button>
+            <h2
+              id="menu-minuman-title"
+              class="text-5xl font-bold mb-12 text-center"
+              style="color: #ffffff"
+            >
+              Menu Paket Minuman
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <!-- Es Jeruk -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #4169e1 0%,
+                      #1e90ff 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🍊</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Es Jeruk Segar
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Jeruk peras segar dengan es batu
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #4169e1"
+                      >Rp 8.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="es-jeruk"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #4169e1"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="es-jeruk"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #4169e1; color: #ffffff"
+                      data-item="es-jeruk"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Es Teh -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #4169e1 0%,
+                      #1e90ff 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🍵</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Es Teh Manis
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Teh manis dingin menyegarkan
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #4169e1"
+                      >Rp 5.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="es-teh"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #4169e1"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="es-teh"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #4169e1; color: #ffffff"
+                      data-item="es-teh"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Kopi Hitam -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #4169e1 0%,
+                      #1e90ff 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">☕</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Kopi Hitam
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Kopi hitam robusta pilihan
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #4169e1"
+                      >Rp 10.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="kopi-hitam"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #4169e1"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="kopi-hitam"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #4169e1; color: #ffffff"
+                      data-item="kopi-hitam"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Jus Alpukat -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #4169e1 0%,
+                      #1e90ff 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🥑</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Jus Alpukat
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Alpukat segar dengan susu coklat
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #4169e1"
+                      >Rp 12.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="jus-alpukat"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #4169e1"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="jus-alpukat"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #4169e1; color: #ffffff"
+                      data-item="jus-alpukat"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Es Campur -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #4169e1 0%,
+                      #1e90ff 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🍧</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Es Campur Spesial
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Berbagai buah dengan sirup dan es serut
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #4169e1"
+                      >Rp 15.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="es-campur"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #4169e1"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="es-campur"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #4169e1; color: #ffffff"
+                      data-item="es-campur"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Thai Tea -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #4169e1 0%,
+                      #1e90ff 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🧋</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Thai Tea Original
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Teh Thailand dengan susu kental
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #4169e1"
+                      >Rp 13.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="thai-tea"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #4169e1"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="thai-tea"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #4169e1; color: #ffffff"
+                      data-item="thai-tea"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Snack Menu Section -->
+        <section id="snack-section" class="section-content w-full">
+          <div class="max-w-7xl mx-auto px-6 py-16">
+            <button
+              class="back-button mb-8 px-6 py-3 rounded-lg text-lg font-semibold smooth-transition"
+              style="background-color: rgba(255, 255, 255, 0.2); color: #ffffff"
+              data-back="home"
+            >
+              ← Kembali
+            </button>
+            <h2
+              id="menu-snack-title"
+              class="text-5xl font-bold mb-12 text-center"
+              style="color: #ffffff"
+            >
+              Menu Makanan Ringan
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <!-- Pisang Goreng -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ffd700 0%,
+                      #ffb347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🍌</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Pisang Goreng Crispy
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Pisang goreng dengan tepung renyah
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ffd700"
+                      >Rp 10.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="pisang-goreng"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ffd700"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="pisang-goreng"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ffd700; color: #2c1810"
+                      data-item="pisang-goreng"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Tahu Isi -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ffd700 0%,
+                      #ffb347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🥟</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Tahu Isi Sayur
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Tahu goreng isi sayuran dan cabe
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ffd700"
+                      >Rp 8.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="tahu-isi"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ffd700"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="tahu-isi"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ffd700; color: #2c1810"
+                      data-item="tahu-isi"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Cireng -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ffd700 0%,
+                      #ffb347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🍡</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Cireng Bumbu Rujak
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Cireng dengan bumbu rujak pedas
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ffd700"
+                      >Rp 7.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="cireng"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ffd700"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="cireng"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ffd700; color: #2c1810"
+                      data-item="cireng"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Keripik Singkong -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ffd700 0%,
+                      #ffb347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🥔</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Keripik Singkong Pedas
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Keripik singkong renyah pedas manis
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ffd700"
+                      >Rp 12.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="keripik-singkong"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ffd700"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="keripik-singkong"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ffd700; color: #2c1810"
+                      data-item="keripik-singkong"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Lumpia Basah -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ffd700 0%,
+                      #ffb347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🌯</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Lumpia Basah Sayur
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Lumpia basah dengan sayuran segar
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ffd700"
+                      >Rp 9.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="lumpia-basah"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ffd700"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="lumpia-basah"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ffd700; color: #2c1810"
+                      data-item="lumpia-basah"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Kue Cubit -->
+              <div
+                class="card-hover smooth-transition rounded-2xl overflow-hidden"
+                style="background-color: #ffffff"
+              >
+                <div
+                  class="h-48 flex items-center justify-center"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ffd700 0%,
+                      #ffb347 100%
+                    );
+                  "
+                >
+                  <div class="text-6xl">🧁</div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-2xl font-bold mb-2" style="color: #2c1810">
+                    Kue Cubit Coklat
+                  </h3>
+                  <p class="text-lg mb-4" style="color: #666">
+                    Kue cubit dengan topping coklat
+                  </p>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-3xl font-bold" style="color: #ffd700"
+                      >Rp 6.000</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button
+                      class="decrease-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #e0e0e0; color: #2c1810"
+                      data-item="kue-cubit"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="quantity-input flex-1 text-center py-2 rounded-lg border-2 text-xl"
+                      style="border-color: #ffd700"
+                      value="0"
+                      min="0"
+                      readonly
+                      data-item="kue-cubit"
+                    />
+                    <button
+                      class="increase-btn flex-shrink-0 w-10 h-10 rounded-lg font-bold text-xl smooth-transition"
+                      style="background-color: #ffd700; color: #2c1810"
+                      data-item="kue-cubit"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Cart Section -->
+        <section id="cart-section" class="section-content w-full">
+          <div class="max-w-5xl mx-auto px-6 py-16">
+            <h2
+              class="text-5xl font-bold mb-12 text-center"
+              style="color: #ffffff"
+            >
+              Keranjang Belanja
+            </h2>
+            <div class="p-8 rounded-2xl mb-8" style="background-color: #ffffff">
+              <div id="cart-items" class="space-y-4 mb-6">
+                <!-- Cart items will be inserted here -->
+              </div>
+              <div id="empty-cart" class="text-center py-12">
+                <div class="text-6xl mb-4">🛒</div>
+                <p class="text-2xl font-semibold mb-2" style="color: #2c1810">
+                  Keranjang Anda Kosong
+                </p>
+                <p class="text-lg" style="color: #666">
+                  Silakan pilih menu untuk mulai memesan
+                </p>
+              </div>
+              <div
+                id="cart-summary"
+                class="hidden border-t-2 pt-6"
+                style="border-color: #e0e0e0"
+              >
+                <div class="flex justify-between items-center mb-6">
+                  <span class="text-2xl font-semibold" style="color: #2c1810"
+                    >Total:</span
+                  >
+                  <span
+                    id="cart-total"
+                    class="text-4xl font-bold"
+                    style="color: #ff8c00"
+                    >Rp 0</span
+                  >
+                </div>
+                <button
+                  id="checkout-button"
+                  class="w-full py-4 rounded-lg text-2xl font-bold smooth-transition"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ff8c00 0%,
+                      #ff6347 100%
+                    );
+                    color: #ffffff;
+                  "
+                >
+                  Lanjut ke Pembayaran
+                </button>
+              </div>
+            </div>
+            <button
+              class="back-button px-6 py-3 rounded-lg text-lg font-semibold smooth-transition"
+              style="background-color: rgba(255, 255, 255, 0.2); color: #ffffff"
+              data-back="home"
+            >
+              ← Lanjut Belanja
+            </button>
+          </div>
+        </section>
+        <!-- Checkout Section -->
+        <section id="checkout-section" class="section-content w-full">
+          <div class="max-w-4xl mx-auto px-6 py-16">
+            <h2
+              class="text-5xl font-bold mb-12 text-center"
+              style="color: #ffffff"
+            >
+              Checkout Pesanan
+            </h2>
+            <form
+              id="checkout-form"
+              class="p-8 rounded-2xl space-y-6"
+              style="background-color: #ffffff"
+            >
+              <!-- Customer Info -->
+              <div>
+                <label
+                  for="customer-name"
+                  class="block text-xl font-semibold mb-3"
+                  style="color: #2c1810"
+                  >Nama Lengkap *</label
+                >
+                <input
+                  type="text"
+                  id="customer-name"
+                  required
+                  class="w-full px-6 py-4 rounded-lg border-2 text-xl"
+                  style="border-color: #ff8c00"
+                  placeholder="Masukkan nama Anda"
+                />
+              </div>
+              <div>
+                <label
+                  for="customer-phone"
+                  class="block text-xl font-semibold mb-3"
+                  style="color: #2c1810"
+                  >Nomor Telepon *</label
+                >
+                <input
+                  type="tel"
+                  id="customer-phone"
+                  required
+                  class="w-full px-6 py-4 rounded-lg border-2 text-xl"
+                  style="border-color: #ff8c00"
+                  placeholder="08xxxxxxxxxx"
+                />
+              </div>
+              <div>
+                <label
+                  for="customer-address"
+                  class="block text-xl font-semibold mb-3"
+                  style="color: #2c1810"
+                  >Alamat Pengiriman *</label
+                >
+                <textarea
+                  id="customer-address"
+                  required
+                  rows="3"
+                  class="w-full px-6 py-4 rounded-lg border-2 text-xl"
+                  style="border-color: #ff8c00"
+                  placeholder="Masukkan alamat lengkap"
+                ></textarea>
+              </div>
+              <!-- Order Summary -->
+              <div class="p-6 rounded-xl" style="background-color: #fff8e1">
+                <h3 class="text-2xl font-bold mb-4" style="color: #2c1810">
+                  Ringkasan Pesanan
+                </h3>
+                <div id="checkout-items" class="space-y-2 mb-4">
+                  <!-- Items will be inserted here -->
+                </div>
+                <div
+                  class="border-t-2 pt-4 flex justify-between items-center"
+                  style="border-color: #ffd700"
+                >
+                  <span class="text-xl font-semibold" style="color: #2c1810"
+                    >Total Pembayaran:</span
+                  >
+                  <span
+                    id="checkout-total"
+                    class="text-3xl font-bold"
+                    style="color: #ff8c00"
+                    >Rp 0</span
+                  >
+                </div>
+              </div>
+              <!-- Payment Method -->
+              <div>
+                <label
+                  class="block text-xl font-semibold mb-4"
+                  style="color: #2c1810"
+                  >Metode Pembayaran *</label
+                >
+                <div class="space-y-3">
+                  <label
+                    class="flex items-center p-4 rounded-lg border-2 cursor-pointer smooth-transition"
+                    style="border-color: #e0e0e0"
+                  >
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value="cod"
+                      required
+                      class="w-5 h-5 mr-4"
+                    />
+                    <div class="flex-1">
+                      <div class="text-xl font-semibold" style="color: #2c1810">
+                        Cash on Delivery (COD)
+                      </div>
+                      <div class="text-lg" style="color: #666">
+                        Bayar saat pesanan diterima
+                      </div>
+                    </div>
+                    <div class="text-3xl">💵</div></label
+                  >
+                  <label
+                    class="flex items-center p-4 rounded-lg border-2 cursor-pointer smooth-transition"
+                    style="border-color: #e0e0e0"
+                  >
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value="transfer"
+                      required
+                      class="w-5 h-5 mr-4"
+                    />
+                    <div class="flex-1">
+                      <div class="text-xl font-semibold" style="color: #2c1810">
+                        Transfer Bank
+                      </div>
+                      <div class="text-lg" style="color: #666">
+                        BCA, Mandiri, BNI
+                      </div>
+                    </div>
+                    <div class="text-3xl">🏦</div></label
+                  >
+                  <label
+                    class="flex items-center p-4 rounded-lg border-2 cursor-pointer smooth-transition"
+                    style="border-color: #e0e0e0"
+                  >
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value="ewallet"
+                      required
+                      class="w-5 h-5 mr-4"
+                    />
+                    <div class="flex-1">
+                      <div class="text-xl font-semibold" style="color: #2c1810">
+                        E-Wallet
+                      </div>
+                      <div class="text-lg" style="color: #666">
+                        GoPay, OVO, Dana, ShopeePay
+                      </div>
+                    </div>
+                    <div class="text-3xl">📱</div></label
+                  >
+                </div>
+              </div>
+              <!-- Notes -->
+              <div>
+                <label
+                  for="order-notes"
+                  class="block text-xl font-semibold mb-3"
+                  style="color: #2c1810"
+                  >Catatan Pesanan (Opsional)</label
+                >
+                <textarea
+                  id="order-notes"
+                  rows="3"
+                  class="w-full px-6 py-4 rounded-lg border-2 text-xl"
+                  style="border-color: #ff8c00"
+                  placeholder="Tambahkan catatan khusus untuk pesanan Anda"
+                ></textarea>
+              </div>
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="w-full py-5 rounded-lg text-2xl font-bold smooth-transition"
+                style="
+                  background: linear-gradient(135deg, #ff8c00 0%, #ff6347 100%);
+                  color: #ffffff;
+                "
+              >
+                Konfirmasi Pesanan
+              </button>
+            </form>
+            <button
+              class="back-button mt-6 px-6 py-3 rounded-lg text-lg font-semibold smooth-transition"
+              style="background-color: rgba(255, 255, 255, 0.2); color: #ffffff"
+              data-back="cart"
+            >
+              ← Kembali ke Keranjang
+            </button>
+          </div>
+        </section>
+        <!-- Success Section -->
+        <section id="success-section" class="section-content w-full">
+          <div class="max-w-4xl mx-auto px-6 py-16">
+            <div
+              class="p-12 rounded-2xl text-center"
+              style="background-color: #ffffff"
+            >
+              <div class="text-7xl mb-6">✅</div>
+              <h2 class="text-5xl font-bold mb-6" style="color: #2c1810">
+                Pesanan Berhasil!
+              </h2>
+              <p class="text-2xl mb-8" style="color: #666">
+                Terima kasih atas pesanan Anda
+              </p>
+              <div
+                class="p-6 rounded-xl mb-8"
+                style="
+                  background: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 100%);
+                "
+              >
+                <div class="text-lg mb-2" style="color: #666">
+                  Nomor Pesanan
+                </div>
+                <div
+                  id="order-number"
+                  class="text-3xl font-bold mb-4"
+                  style="color: #ff8c00"
+                >
+                  #VK-12345
+                </div>
+                <div class="text-xl mb-4" style="color: #2c1810">
+                  Kami akan menghubungi Anda segera untuk konfirmasi pesanan
+                </div>
+                <div
+                  id="payment-info"
+                  class="text-lg"
+                  style="color: #666"
+                ></div>
+              </div>
+              <button
+                id="back-to-home"
+                class="px-10 py-4 rounded-lg text-xl font-bold smooth-transition"
+                style="
+                  background: linear-gradient(135deg, #ff8c00 0%, #ff6347 100%);
+                  color: #ffffff;
+                "
+              >
+                Kembali ke Beranda
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer class="w-full py-8" style="background-color: #2c1810">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+          <p class="text-xl" style="color: #ffffff">
+            © 2024 Virtual Kitchen. Semua hak dilindungi.
+          </p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      // Configuration
+      const defaultConfig = {
+        background_color: "#ff8c00",
+        nav_background: "#2c1810",
+        card_background: "#ffffff",
+        primary_action: "#ff8c00",
+        secondary_action: "#ff6347",
+        brand_name: "Virtual Kitchen",
+        hero_title: "Nikmati Hidangan Lezat Dari Dapur Virtual Kami",
+        hero_subtitle: "Pesan makanan favorit Anda dengan mudah dan cepat",
+        menu_makanan_title: "Menu Paket Makanan",
+        menu_minuman_title: "Menu Paket Minuman",
+        menu_snack_title: "Menu Makanan Ringan",
+      };
+
+      async function onConfigChange(config) {
+        const bgColor =
+          config.background_color || defaultConfig.background_color;
+        const navBg = config.nav_background || defaultConfig.nav_background;
+        const cardBg = config.card_background || defaultConfig.card_background;
+
+        document.getElementById(
+          "app"
+        ).style.background = `linear-gradient(135deg, ${bgColor} 0%, #ff6347 100%)`;
+        document.querySelector("nav").style.backgroundColor = navBg;
+
+        document.getElementById("brand-name").textContent =
+          config.brand_name || defaultConfig.brand_name;
+        document.getElementById("hero-title").textContent =
+          config.hero_title || defaultConfig.hero_title;
+        document.getElementById("hero-subtitle").textContent =
+          config.hero_subtitle || defaultConfig.hero_subtitle;
+        document.getElementById("menu-makanan-title").textContent =
+          config.menu_makanan_title || defaultConfig.menu_makanan_title;
+        document.getElementById("menu-minuman-title").textContent =
+          config.menu_minuman_title || defaultConfig.menu_minuman_title;
+        document.getElementById("menu-snack-title").textContent =
+          config.menu_snack_title || defaultConfig.menu_snack_title;
+      }
+
+      function mapToCapabilities(config) {
+        return {
+          recolorables: [
+            {
+              get: () =>
+                config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              },
+            },
+            {
+              get: () => config.nav_background || defaultConfig.nav_background,
+              set: (value) => {
+                config.nav_background = value;
+                window.elementSdk.setConfig({ nav_background: value });
+              },
+            },
+            {
+              get: () =>
+                config.card_background || defaultConfig.card_background,
+              set: (value) => {
+                config.card_background = value;
+                window.elementSdk.setConfig({ card_background: value });
+              },
+            },
+            {
+              get: () => config.primary_action || defaultConfig.primary_action,
+              set: (value) => {
+                config.primary_action = value;
+                window.elementSdk.setConfig({ primary_action: value });
+              },
+            },
+            {
+              get: () =>
+                config.secondary_action || defaultConfig.secondary_action,
+              set: (value) => {
+                config.secondary_action = value;
+                window.elementSdk.setConfig({ secondary_action: value });
+              },
+            },
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined,
+        };
+      }
+
+      function mapToEditPanelValues(config) {
+        return new Map([
+          ["brand_name", config.brand_name || defaultConfig.brand_name],
+          ["hero_title", config.hero_title || defaultConfig.hero_title],
+          [
+            "hero_subtitle",
+            config.hero_subtitle || defaultConfig.hero_subtitle,
+          ],
+          [
+            "menu_makanan_title",
+            config.menu_makanan_title || defaultConfig.menu_makanan_title,
+          ],
+          [
+            "menu_minuman_title",
+            config.menu_minuman_title || defaultConfig.menu_minuman_title,
+          ],
+          [
+            "menu_snack_title",
+            config.menu_snack_title || defaultConfig.menu_snack_title,
+          ],
+        ]);
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues,
+        });
+      }
+
+      // Menu data
+      const menuData = {
+        "nasi-goreng": {
+          name: "Nasi Goreng Spesial",
+          price: 25000,
+          category: "makanan",
+        },
+        "mie-ayam": {
+          name: "Mie Ayam Bakso",
+          price: 20000,
+          category: "makanan",
+        },
+        "soto-ayam": {
+          name: "Soto Ayam Kuning",
+          price: 22000,
+          category: "makanan",
+        },
+        "ayam-geprek": {
+          name: "Ayam Geprek Pedas",
+          price: 23000,
+          category: "makanan",
+        },
+        "nasi-uduk": {
+          name: "Nasi Uduk Komplit",
+          price: 18000,
+          category: "makanan",
+        },
+        "gado-gado": {
+          name: "Gado-gado Jakarta",
+          price: 15000,
+          category: "makanan",
+        },
+        "es-jeruk": {
+          name: "Es Jeruk Segar",
+          price: 8000,
+          category: "minuman",
+        },
+        "es-teh": { name: "Es Teh Manis", price: 5000, category: "minuman" },
+        "kopi-hitam": { name: "Kopi Hitam", price: 10000, category: "minuman" },
+        "jus-alpukat": {
+          name: "Jus Alpukat",
+          price: 12000,
+          category: "minuman",
+        },
+        "es-campur": {
+          name: "Es Campur Spesial",
+          price: 15000,
+          category: "minuman",
+        },
+        "thai-tea": {
+          name: "Thai Tea Original",
+          price: 13000,
+          category: "minuman",
+        },
+        "pisang-goreng": {
+          name: "Pisang Goreng Crispy",
+          price: 10000,
+          category: "snack",
+        },
+        "tahu-isi": { name: "Tahu Isi Sayur", price: 8000, category: "snack" },
+        cireng: { name: "Cireng Bumbu Rujak", price: 7000, category: "snack" },
+        "keripik-singkong": {
+          name: "Keripik Singkong Pedas",
+          price: 12000,
+          category: "snack",
+        },
+        "lumpia-basah": {
+          name: "Lumpia Basah Sayur",
+          price: 9000,
+          category: "snack",
+        },
+        "kue-cubit": {
+          name: "Kue Cubit Coklat",
+          price: 6000,
+          category: "snack",
+        },
+      };
+
+      // Cart state
+      let cart = {};
+
+      // Navigation
+      function switchSection(sectionName) {
+        document
+          .querySelectorAll(".section-content")
+          .forEach((s) => s.classList.remove("active"));
+        document
+          .getElementById(`${sectionName}-section`)
+          .classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Menu category navigation
+      document.querySelectorAll("[data-menu]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const menu = card.getAttribute("data-menu");
+          switchSection(menu);
+        });
+      });
+
+      // Back buttons
+      document.querySelectorAll(".back-button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-back");
+          switchSection(target);
+        });
+      });
+
+      // Quantity controls
+      document.querySelectorAll(".increase-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.getAttribute("data-item");
+          const input = document.querySelector(
+            `.quantity-input[data-item="${item}"]`
+          );
+          const currentValue = parseInt(input.value);
+          input.value = currentValue + 1;
+          updateCart(item, currentValue + 1);
+        });
+      });
+
+      document.querySelectorAll(".decrease-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.getAttribute("data-item");
+          const input = document.querySelector(
+            `.quantity-input[data-item="${item}"]`
+          );
+          const currentValue = parseInt(input.value);
+          if (currentValue > 0) {
+            input.value = currentValue - 1;
+            updateCart(item, currentValue - 1);
+          }
+        });
+      });
+
+      // Update cart
+      function updateCart(itemId, quantity) {
+        if (quantity === 0) {
+          delete cart[itemId];
+        } else {
+          cart[itemId] = quantity;
+        }
+        updateCartBadge();
+      }
+
+      function updateCartBadge() {
+        const totalItems = Object.values(cart).reduce(
+          (sum, qty) => sum + qty,
+          0
+        );
+        const badge = document.getElementById("cart-badge");
+        if (totalItems > 0) {
+          badge.textContent = totalItems;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+
+      // Cart button
+      document.getElementById("cart-button").addEventListener("click", () => {
+        renderCart();
+        switchSection("cart");
+      });
+
+      // Render cart
+      function renderCart() {
+        const cartItemsContainer = document.getElementById("cart-items");
+        const emptyCart = document.getElementById("empty-cart");
+        const cartSummary = document.getElementById("cart-summary");
+
+        if (Object.keys(cart).length === 0) {
+          emptyCart.classList.remove("hidden");
+          cartSummary.classList.add("hidden");
+          cartItemsContainer.innerHTML = "";
+          return;
+        }
+
+        emptyCart.classList.add("hidden");
+        cartSummary.classList.remove("hidden");
+
+        let total = 0;
+        cartItemsContainer.innerHTML = "";
+
+        Object.entries(cart).forEach(([itemId, quantity]) => {
+          const item = menuData[itemId];
+          const subtotal = item.price * quantity;
+          total += subtotal;
+
+          const itemEl = document.createElement("div");
+          itemEl.className = "flex items-center justify-between p-4 rounded-lg";
+          itemEl.style.backgroundColor = "#f5f5f5";
+          itemEl.innerHTML = `
+          <div class="flex-1">
+            <div class="text-xl font-semibold" style="color: #2c1810;">${
+              item.name
+            }</div>
+            <div class="text-lg" style="color: #666;">Rp ${item.price.toLocaleString(
+              "id-ID"
+            )} x ${quantity}</div>
+          </div>
+          <div class="text-2xl font-bold" style="color: #ff8c00;">Rp ${subtotal.toLocaleString(
+            "id-ID"
+          )}</div>
+        `;
+          cartItemsContainer.appendChild(itemEl);
+        });
+
+        document.getElementById(
+          "cart-total"
+        ).textContent = `Rp ${total.toLocaleString("id-ID")}`;
+      }
+
+      // Checkout
+      document
+        .getElementById("checkout-button")
+        .addEventListener("click", () => {
+          renderCheckout();
+          switchSection("checkout");
+        });
+
+      function renderCheckout() {
+        const checkoutItems = document.getElementById("checkout-items");
+        let total = 0;
+        checkoutItems.innerHTML = "";
+
+        Object.entries(cart).forEach(([itemId, quantity]) => {
+          const item = menuData[itemId];
+          const subtotal = item.price * quantity;
+          total += subtotal;
+
+          const itemEl = document.createElement("div");
+          itemEl.className = "flex justify-between text-lg";
+          itemEl.innerHTML = `
+          <span style="color: #666;">${item.name} (${quantity}x)</span>
+          <span style="color: #2c1810;" class="font-semibold">Rp ${subtotal.toLocaleString(
+            "id-ID"
+          )}</span>
+        `;
+          checkoutItems.appendChild(itemEl);
+        });
+
+        document.getElementById(
+          "checkout-total"
+        ).textContent = `Rp ${total.toLocaleString("id-ID")}`;
+      }
+
+      // Payment method selection styling
+      document
+        .querySelectorAll('input[name="payment-method"]')
+        .forEach((radio) => {
+          radio.addEventListener("change", () => {
+            document
+              .querySelectorAll('input[name="payment-method"]')
+              .forEach((r) => {
+                r.parentElement.style.borderColor = "#e0e0e0";
+                r.parentElement.style.backgroundColor = "#ffffff";
+              });
+            radio.parentElement.style.borderColor = "#ff8c00";
+            radio.parentElement.style.backgroundColor = "#fff8e1";
+          });
+        });
+
+      // Form submission
+      document
+        .getElementById("checkout-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const orderNum = "VK-" + Date.now().toString().slice(-8);
+          document.getElementById("order-number").textContent = "#" + orderNum;
+
+          const paymentMethod = document.querySelector(
+            'input[name="payment-method"]:checked'
+          ).value;
+          const paymentInfo = document.getElementById("payment-info");
+
+          if (paymentMethod === "cod") {
+            paymentInfo.textContent = "Pembayaran: Cash on Delivery (COD)";
+          } else if (paymentMethod === "transfer") {
+            paymentInfo.textContent =
+              "Pembayaran: Transfer Bank - Silakan transfer ke BCA 1234567890 a.n. Virtual Kitchen";
+          } else {
+            paymentInfo.textContent =
+              "Pembayaran: E-Wallet - Kami akan mengirim instruksi pembayaran ke WhatsApp Anda";
+          }
+
+          // Reset cart
+          cart = {};
+          document
+            .querySelectorAll(".quantity-input")
+            .forEach((input) => (input.value = "0"));
+          updateCartBadge();
+
+          // Reset form
+          document.getElementById("checkout-form").reset();
+
+          switchSection("success");
+        });
+
+      // Back to home from success
+      document.getElementById("back-to-home").addEventListener("click", () => {
+        switchSection("home");
+      });
+
+      // Nav links
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          document
+            .querySelectorAll(".nav-link")
+            .forEach((l) => l.classList.remove("active"));
+          link.classList.add("active");
+          switchSection("home");
+        });
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9a6fc188d1c3b29b',t:'MTc2NDU2MjQ0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
